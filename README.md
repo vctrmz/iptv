@@ -31,15 +31,12 @@ El workflow `.github/workflows/update.yml` regenera la playlist cada día y hace
 Si el repo es privado, VLC no puede leer la URL raw. Por eso el mismo workflow copia la playlist a un Gist secreto, cuya URL sí se puede abrir sin token:
 
 ```
-https://gist.githubusercontent.com/vctrmz/<GIST_ID>/raw/iptv-es-mx.m3u
+https://gist.githubusercontent.com/vctrmz/ef4b0147d712e579d4ab605c875124f0/raw/iptv-es-mx.m3u
 ```
 
-Configuración (una vez), en **Settings → Secrets and variables → Actions** del repo:
+El id del Gist está en el workflow. Para cambiarlo sin tocar el código, crea la variable `GIST_ID` en **Settings → Secrets and variables → Actions → Variables**.
 
-- **Variables → `GIST_ID`**: el id del Gist (la parte final de `gist.github.com/vctrmz/<GIST_ID>`).
-- **Secrets → `GIST_TOKEN`**: un token *classic* con solo el scope `gist`.
-
-Sin `GIST_ID` el paso se salta; con `GIST_ID` pero sin `GIST_TOKEN`, falla y avisa.
+Para escribir en el Gist hace falta el secret **`GIST_TOKEN`** (mismo sitio, pestaña *Secrets*): un token *classic* con solo el scope `gist`. Sin él, el paso deja un aviso y no toca el Gist; si el token caduca, el paso falla.
 
 En local:
 

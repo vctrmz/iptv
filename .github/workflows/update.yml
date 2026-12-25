@@ -25,11 +25,10 @@ jobs:
           git commit -am "Actualizar playlist $(date -u +%F)"
           git push
       - name: Sincronizar con el Gist
-        if: ${{ vars.GIST_ID != '' }}
         env:
           GH_TOKEN: ${{ secrets.GIST_TOKEN }}
-          GIST_ID: ${{ vars.GIST_ID }}
+          GIST_ID: ${{ vars.GIST_ID || 'ef4b0147d712e579d4ab605c875124f0' }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then echo "::error::Falta el secret GIST_TOKEN"; exit 1; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::Falta el secret GIST_TOKEN: el Gist no se ha actualizado"; exit 0; fi
           jq -n --rawfile c iptv-es-mx.m3u '{files: {"iptv-es-mx.m3u": {content: $c}}}' > gist.json
           gh api -X PATCH "gists/$GIST_ID" --input gist.json --jq '"Gist actualizado: " + .updated_at'
