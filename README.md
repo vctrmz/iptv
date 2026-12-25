@@ -26,6 +26,21 @@ Los streams son públicos y de terceros: algunos caen o cambian sin aviso.
 
 El workflow `.github/workflows/update.yml` regenera la playlist cada día y hace commit solo si cambia. También se puede lanzar a mano desde **Actions → Actualizar playlist → Run workflow**.
 
+### Sincronización con el Gist
+
+Si el repo es privado, VLC no puede leer la URL raw. Por eso el mismo workflow copia la playlist a un Gist secreto, cuya URL sí se puede abrir sin token:
+
+```
+https://gist.githubusercontent.com/vctrmz/<GIST_ID>/raw/iptv-es-mx.m3u
+```
+
+Configuración (una vez), en **Settings → Secrets and variables → Actions** del repo:
+
+- **Variables → `GIST_ID`**: el id del Gist (la parte final de `gist.github.com/vctrmz/<GIST_ID>`).
+- **Secrets → `GIST_TOKEN`**: un token *classic* con solo el scope `gist`.
+
+Sin `GIST_ID` el paso se salta; con `GIST_ID` pero sin `GIST_TOKEN`, falla y avisa.
+
 En local:
 
 ```bash
