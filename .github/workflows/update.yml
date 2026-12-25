@@ -25,6 +25,8 @@ jobs:
           git commit -am "Actualizar playlist $(date -u +%F)"
           git push
       - name: Sincronizar con el Gist
+        # Desactivado. Para activarlo: variable de Actions GIST_SYNC=true y secret GIST_TOKEN (classic, scope gist).
+        if: ${{ vars.GIST_SYNC == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ vars.GIST_ID || 'ef4b0147d712e579d4ab605c875124f0' }}
