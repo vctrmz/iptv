@@ -2,13 +2,14 @@
 
 Playlist de TV en abierto de **España y México** para VLC en Fire TV, generada a partir de [iptv-org/iptv](https://github.com/iptv-org/iptv).
 
-## URL de la playlist
+## URLs para VLC
 
-```
-https://raw.githubusercontent.com/vctrmz/iptv/main/iptv-es-mx.m3u
-```
+El repo es público, así que las playlists se abren directamente:
 
-Solo funciona si el repo es **público**: VLC no puede autenticarse contra un repo privado.
+- Deportes y cine: `https://raw.githubusercontent.com/vctrmz/iptv/main/deportes-cine.m3u`
+- España + México: `https://raw.githubusercontent.com/vctrmz/iptv/main/iptv-es-mx.m3u`
+
+Si el repo vuelve a ser privado, estas URLs dejan de funcionar: VLC no puede autenticarse.
 
 En el Fire TV Cube: VLC → **Browse** → **Stream** → pegar la URL.
 
