@@ -22,9 +22,9 @@ En el Fire TV Cube: VLC → **Browse** → **Stream** → pegar la URL.
 
 Los streams son públicos y de terceros: algunos caen o cambian sin aviso.
 
-## Playlist de deportes, cine y Corea
+## Playlist de deportes y cine
 
-`deportes-cine.m3u`: canales de **deportes y cine en español** (España, México y el resto de `languages/spa` de iptv-org), agrupados por tipo y región: `Deportes · España`, `Deportes · México`, `Deportes · Latinoamérica`, `Deportes · Internacional`, y lo mismo para `Cine`. Incluye también los canales en coreano de `languages/kor`, agrupados por categoría (`Corea · General`, `Corea · Noticias`…).
+`deportes-cine.m3u`: canales de **deportes y cine en español** (España, México y el resto de `languages/spa` de iptv-org), agrupados por tipo y región: `Deportes · España`, `Deportes · México`, `Deportes · Latinoamérica`, `Deportes · Internacional`, y lo mismo para `Cine`. Incluye también los canales de deportes y cine en coreano de `languages/kor` (`Deportes · Corea`, `Cine · Corea`).
 
 Se descartan los canales `[Geo-blocked]` de fuera de España, que no se ven desde aquí. iptv-org ya no publica canales para adultos, así que esta lista no los incluye.
 
